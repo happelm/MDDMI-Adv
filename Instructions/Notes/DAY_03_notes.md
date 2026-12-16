@@ -38,7 +38,7 @@ title: 'Day 3 notes – Insights, automation, platforms'
 - Included in Microsoft 365 E3 since July 2026 (Module 1). Enabled automatically when licensed – up to 48 hours after licenses or a trial start.
 - The device timeline uses the admin's time zone; most events appear within 24 hours.
 
-Sources: Learn – Endpoint analytics overview · Configure endpoint analytics · Startup performance in endpoint analytics · Advanced Analytics overview · Device timeline report · Device query for multiple devices · Advanced Analytics FAQs
+Sources: Learn – [Endpoint analytics overview](https://learn.microsoft.com/intune/endpoint-analytics/) · [Configure endpoint analytics](https://learn.microsoft.com/intune/endpoint-analytics/configure) · [Startup performance in endpoint analytics](https://learn.microsoft.com/intune/endpoint-analytics/startup-performance) · [Advanced Analytics overview](https://learn.microsoft.com/intune/advanced-analytics/) · [Device timeline report](https://learn.microsoft.com/intune/advanced-analytics/device-timeline) · [Device query for multiple devices](https://learn.microsoft.com/intune/advanced-analytics/device-query-multiple-devices) · [Advanced Analytics FAQs](https://learn.microsoft.com/intune/advanced-analytics/faq)
 
 ### Remediations you write yourself
 
@@ -73,7 +73,7 @@ Sources: Learn – Endpoint analytics overview · Configure endpoint analytics �
 
 - Lab 3.1 uses both for the same setting. Prove it with the remediation overview in the portal – per-device remediation results in Graph lag behind the overview by hours (tested 2026-11-22).
 
-Sources: Learn – Remediations · Remediations – prerequisites · Run a remediation script on demand · Custom compliance settings · Custom compliance discovery scripts · Custom compliance JSON files · Create a compliance policy
+Sources: Learn – [Remediations](https://learn.microsoft.com/intune/device-management/tools/deploy-remediations) · [Remediations – prerequisites](https://learn.microsoft.com/intune/device-management/tools/deploy-remediations#prerequisites) · [Run a remediation script on demand](https://learn.microsoft.com/intune/device-management/actions/run-remediation) · [Custom compliance settings](https://learn.microsoft.com/intune/device-security/compliance/custom-settings) · [Custom compliance discovery scripts](https://learn.microsoft.com/intune/device-security/compliance/create-custom-script) · [Custom compliance JSON files](https://learn.microsoft.com/intune/device-security/compliance/create-custom-json) · [Create a compliance policy](https://learn.microsoft.com/intune/device-security/compliance/create-policy)
 
 ## 11. Reporting and automation
 
@@ -106,7 +106,7 @@ Sources: Learn – Remediations · Remediations – prerequisites · Run a remed
 - Licensing: Power BI Pro for the publisher and every viewer, unless the workspace runs on a Premium or Fabric capacity.
 - **Power Query in Excel:** `Devices.pq` (Toolbox/Graph/Reports/DataWarehouse) loads the tables, joins them and renames columns in one query. The query is text – it runs unchanged in Power BI Desktop and can live in a repository.
 
-Sources: Learn – Export Intune reports using Graph APIs · Connect to the Data Warehouse with Power BI · Intune Data Warehouse data model · Power Query M formula language · Demos: [Publish the Power BI report](../Demos/publish-power-bi-report.html), [Power Query in Excel](../Demos/power-query-data-warehouse.html)
+Sources: Learn – [Export Intune reports using Graph APIs](https://learn.microsoft.com/intune/device-management/reports/export-graph-apis) · [Connect to the Data Warehouse with Power BI](https://learn.microsoft.com/intune/developer/data-warehouse/connect-power-bi) · [Intune Data Warehouse data model](https://learn.microsoft.com/intune/developer/data-warehouse/ref-data-model) · [Power Query M formula language](https://learn.microsoft.com/powerquery-m/) · Demos: [Publish the Power BI report](../Demos/publish-power-bi-report.html), [Power Query in Excel](../Demos/power-query-data-warehouse.html)
 
 ### Unused licenses and stale devices
 
@@ -125,7 +125,7 @@ Sources: Learn – Export Intune reports using Graph APIs · Connect to the Data
 
 - Strings in single quotes. `WindowsEvent` needs the log name in quotes: `WindowsEvent('Application', 1d)` – the Learn sample without quotes failed in the lab (2026-11-22).
 
-Sources: Learn – Device query · Device query for multiple devices · Intune data platform schema
+Sources: Learn – [Device query](https://learn.microsoft.com/intune/advanced-analytics/device-query) · [Device query for multiple devices](https://learn.microsoft.com/intune/advanced-analytics/device-query-multiple-devices) · [Intune data platform schema](https://learn.microsoft.com/intune/advanced-analytics/ref-data-platform-schema)
 
 ### Log Analytics and KQL
 
@@ -140,7 +140,7 @@ Sources: Learn – Device query · Device query for multiple devices · Intune d
 - Learn documents the columns (for example `ActivityType`, `ActorType`), not the content of the `Properties` field. The parsing in the change audit workbook comes from community workbooks – check it in your workspace. Splitting people from apps by `@` in the actor is a heuristic; `ActorType` is the documented field.
 - Your scripts show up too: delegated runs with your UPN, app-only runs with the app name.
 
-Sources: Learn – Send Intune log data to Azure Monitor · Azure Monitor tables for Intune · Intune change tracking workbook, Niklas Tinner (community)
+Sources: Learn – [Send Intune log data to Azure Monitor](https://learn.microsoft.com/intune/governance/integrate-azure-monitor) · [Azure Monitor tables for Intune](https://learn.microsoft.com/azure/azure-monitor/reference/tables-category) · Intune change tracking workbook, Niklas Tinner (community)
 
 ### Scripts that run without you
 
@@ -150,7 +150,7 @@ Sources: Learn – Send Intune log data to Azure Monitor · Azure Monitor tables
 
 - Example: the connector check (Part B of the [Intune alert builder](../../Toolbox/Builders/intune-alert-builder.html)) runs as a daily runbook with a managed identity.
 
-Sources: Learn – Connect-MgGraph · Use Multi Admin Approval with the Microsoft Graph API
+Sources: Learn – [Connect-MgGraph](https://learn.microsoft.com/powershell/module/microsoft.graph.authentication/connect-mggraph) · [Use Multi Admin Approval with the Microsoft Graph API](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval-graph-api)
 
 ## 12. macOS
 
@@ -182,7 +182,7 @@ Sources: Learn – Connect-MgGraph · Use Multi Admin Approval with the Microsof
 - **macOS LAPS:** local account configuration in the ADE enrollment policy – random 15-character password, rotated every six months, **only new ADE enrollments**. View and rotate permissions are in no built-in role – create a custom role.
 - **Defender for Endpoint:** profiles first (system extensions, network filter – only one per Mac, Full Disk Access), then the app, then the onboarding profile. The Defender machine risk compliance setting isn't offered for macOS – use compliance from FileVault, firewall and OS version.
 
-Sources: Learn – Deployment guide: Enroll macOS devices · Use shell scripts on macOS devices · Add a macOS DMG app · Configure Platform SSO for macOS devices · Set up account driven Apple User Enrollment · Disk encryption policy for endpoint security · macOS ADE local account configuration with LAPS · Deploy Microsoft Defender for Endpoint on macOS with Intune · Apple Business User Guide – federated authentication (Apple)
+Sources: Learn – [Deployment guide: Enroll macOS devices](https://learn.microsoft.com/intune/device-enrollment/apple/guide-macos) · [Use shell scripts on macOS devices](https://learn.microsoft.com/intune/device-management/tools/run-shell-scripts-macos) · [Add a macOS DMG app](https://learn.microsoft.com/intune/app-management/deployment/add-dmg-macos) · [Configure Platform SSO for macOS devices](https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-platform-sso-macos) · [Set up account driven Apple User Enrollment](https://learn.microsoft.com/intune/device-enrollment/apple/setup-account-driven-user) · [Disk encryption policy for endpoint security](https://learn.microsoft.com/intune/device-configuration/endpoint-security/disk-encryption) · [macOS ADE local account configuration with LAPS](https://learn.microsoft.com/intune/device-security/laps/setup-macos) · [Deploy Microsoft Defender for Endpoint on macOS with Intune](https://learn.microsoft.com/defender-endpoint/mac-install-with-intune) · Apple Business User Guide – federated authentication (Apple)
 
 ## 13. Linux
 
@@ -191,7 +191,7 @@ Sources: Learn – Deployment guide: Enroll macOS devices · Use shell scripts o
 - **Identity Broker 2.0.2 and later re-enrolls devices** with new Intune and Entra device IDs when they update from the Java broker. Check device-based groups, filters and assignments.
 - Lab 3.5 findings (2026-11-22): rename the host first – Intune shows the host name as device name, and cloned VMs all have the same one. The admin center has no file upload for Linux scripts – paste the content. Linux discovery scripts run in the user's context.
 
-Sources: Learn – Deployment guide: Manage Linux devices · Enroll Linux device in Intune · Device compliance settings for Linux · Custom compliance settings · What is Microsoft single sign-on for Linux
+Sources: Learn – [Deployment guide: Manage Linux devices](https://learn.microsoft.com/intune/device-enrollment/guide-linux) · [Enroll Linux device in Intune](https://learn.microsoft.com/intune/user-help/enrollment/enroll-linux) · [Device compliance settings for Linux](https://learn.microsoft.com/intune/device-security/compliance/ref-linux-settings) · [Custom compliance settings](https://learn.microsoft.com/intune/device-security/compliance/custom-settings) · [What is Microsoft single sign-on for Linux](https://learn.microsoft.com/entra/identity/devices/sso-linux)
 
 ## 14. Universal Print
 
@@ -202,7 +202,7 @@ Sources: Learn – Deployment guide: Manage Linux devices · Enroll Linux device
 - The connector lists only printers installed locally on the connector host – printers from a print server share or on a `PORTPROMPT:` port are skipped.
 - Licensing: print jobs are pooled per tenant, but access is checked per user – a user without a Universal Print license can't print.
 
-Sources: Learn – What is Universal Print? · Create a Universal Print policy in Microsoft Intune · Universal Print printer provisioning · Register printers with the Universal Print connector · Demo: [Universal Print](../Demos/universal-print.html)
+Sources: Learn – [What is Universal Print?](https://learn.microsoft.com/universal-print/discover-universal-print) · [Create a Universal Print policy in Microsoft Intune](https://learn.microsoft.com/intune/device-configuration/settings-catalog/configure-universal-print) · [Universal Print printer provisioning](https://learn.microsoft.com/universal-print/fundamentals/universal-print-intune-tool) · [Register printers with the Universal Print connector](https://learn.microsoft.com/universal-print/fundamentals/universal-print-connector-printer-registration) · Demo: [Universal Print](../Demos/universal-print.html)
 
 ## 15. Microsoft Tunnel and ChromeOS
 
@@ -217,7 +217,7 @@ Sources: Learn – What is Universal Print? · Create a Universal Print policy i
 - TLS certificate renewal with ACME: see the demo [Renew the Tunnel TLS certificate](../Demos/tunnel-tls-renewal.html).
 - **ChromeOS** with the Chrome Enterprise connector (Tenant administration → Connectors and tokens, one connection per tenant): inventory as `Chrome-<serial>`, device actions (deprovision, lost mode, restart, wipe), ownership always Corporate. Enrollment and policies stay in Google Admin, compliance shows *Not evaluated*. **Deleting the connection removes all ChromeOS devices** from Intune and Entra ID.
 
-Sources: Learn – Prerequisites for the Microsoft Tunnel · Command-line reference for Microsoft Tunnel Gateway · Configure Chrome Enterprise connector · View ChromeOS device information in Intune
+Sources: Learn – [Prerequisites for the Microsoft Tunnel](https://learn.microsoft.com/intune/device-security/microsoft-tunnel/prerequisites) · [Command-line reference for Microsoft Tunnel Gateway](https://learn.microsoft.com/intune/device-security/microsoft-tunnel/ref-file-commands) · [Configure Chrome Enterprise connector](https://learn.microsoft.com/intune/device-enrollment/configure-chrome-enterprise-connector) · [View ChromeOS device information in Intune](https://learn.microsoft.com/intune/device-management/inventory-and-status/chrome-enterprise-details)
 
 ## 16. From hybrid to Entra joined
 
@@ -246,4 +246,4 @@ Sources: Learn – Prerequisites for the Microsoft Tunnel · Command-line refere
 6. Printers, drive mappings, logon scripts.
 7. Provisioning: Windows Autopilot instead of images.
 
-Sources: Learn – Plan your Microsoft Entra join implementation · How SSO to on-premises resources works on Microsoft Entra joined devices · Policy CSP – NetworkListManager · Configure trusted certificate profiles · Windows LAPS with Intune · Tutorial: cloud-native Windows endpoints
+Sources: Learn – [Plan your Microsoft Entra join implementation](https://learn.microsoft.com/entra/identity/devices/device-join-plan) · [How SSO to on-premises resources works on Microsoft Entra joined devices](https://learn.microsoft.com/entra/identity/devices/device-sso-to-on-premises-resources) · [Policy CSP – NetworkListManager](https://learn.microsoft.com/windows/client-management/mdm/policy-csp-networklistmanager) · [Configure trusted certificate profiles](https://learn.microsoft.com/intune/device-configuration/certificates/trusted-root-profiles) · [Windows LAPS with Intune](https://learn.microsoft.com/intune/device-security/laps/overview) · [Tutorial: cloud-native Windows endpoints](https://learn.microsoft.com/intune/solutions/cloud-native-endpoints/cloud-native-windows-endpoints)

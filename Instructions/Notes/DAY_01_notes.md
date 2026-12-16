@@ -44,7 +44,7 @@ title: 'Day 1 notes – Automate, package, connect, govern'
 - The rollout is gradual: eligible tenants are provisioned automatically, with a Message center notice 30 days before.
 - Check in the tenant: Intune admin center → Tenant administration → **Intune add-ons** (Active, or available for trial or purchase).
 
-Sources: Learn – Microsoft Intune planning guide – determine costs and licensing · Use Microsoft Intune Suite add-on capabilities · What's new in Microsoft Intune – week of June 29, 2026
+Sources: Learn – [Microsoft Intune planning guide – determine costs and licensing](https://learn.microsoft.com/intune/fundamentals/planning-guide#step-3---determine-costs-and-licensing) · [Use Microsoft Intune Suite add-on capabilities](https://learn.microsoft.com/intune/fundamentals/advanced-capabilities) · [What's new in Microsoft Intune – week of June 29, 2026](https://learn.microsoft.com/intune/whats-new/#week-of-june-29,-2026-service-release-2606)
 
 ## 2. Microsoft Graph for Intune admins
 
@@ -80,7 +80,7 @@ Intune limits (examples, per 20 seconds, tenant / app): devices and scripts 400 
 - Export jobs need a ReadWrite scope although they only read – documented in the Graph reference.
 - Windows client blocks scripts by default, including the Graph SDK module files: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
-Sources: Learn – Use Microsoft Graph PowerShell authentication commands · Use app-only authentication with the Microsoft Graph PowerShell SDK · Microsoft Graph throttling guidance · Microsoft Graph service-specific throttling limits (Intune) · Paging Microsoft Graph data in your app
+Sources: Learn – [Use Microsoft Graph PowerShell authentication commands](https://learn.microsoft.com/powershell/microsoftgraph/authentication-commands) · [Use app-only authentication with the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/powershell/microsoftgraph/app-only) · [Microsoft Graph throttling guidance](https://learn.microsoft.com/graph/throttling) · [Microsoft Graph service-specific throttling limits (Intune)](https://learn.microsoft.com/graph/throttling-limits#intune-service-limits) · [Paging Microsoft Graph data in your app](https://learn.microsoft.com/graph/paging)
 
 ## 3. The app factory
 
@@ -121,7 +121,7 @@ The upload has to wait for the SAS URI and the commit state – that is where mo
 - The winget CLI is **not supported in SYSTEM context**. Supported there: the PowerShell module `Microsoft.WinGet.Client`. Intune runs Win32 apps, scripts and remediations as SYSTEM.
 - Trainer recommendation: use winget to find and test packages; deploy and update with the catalog or your pipeline. If you automate winget anyway: allowlist only, one update mechanism per app, test in SYSTEM context.
 
-Sources: Learn – Win32 app management · Microsoft Intune Enterprise Application Management (FAQ, auto-update) · Windows Autopilot: What's new · Debugging and troubleshooting issues with the WinGet tool · Lab guide – Toolbox\Apps\Win32Pipeline README · PSAppDeployToolkit documentation (community)
+Sources: Learn – [Win32 app management](https://learn.microsoft.com/intune/app-management/deployment/win32) · [Microsoft Intune Enterprise Application Management (FAQ, auto-update)](https://learn.microsoft.com/intune/app-management/deployment/enterprise-app-management) · [Windows Autopilot: What's new](https://learn.microsoft.com/autopilot/whats-new) · [Debugging and troubleshooting issues with the WinGet tool](https://learn.microsoft.com/windows/package-manager/winget/troubleshooting) · [Lab guide – Toolbox\Apps\Win32Pipeline README](https://github.com/happelm/MDDMI-Adv/blob/main/Toolbox/Apps/Win32Pipeline/README.md) · [PSAppDeployToolkit documentation (community)](https://psappdeploytoolkit.com/)
 
 ## 4. Hybrid identity, advanced
 
@@ -135,7 +135,7 @@ Sources: Learn – Win32 app management · Microsoft Intune Enterprise Applicati
 - **Device sync:** provisioning agent 1.1.1107 or later, job `AD2AADDeviceSync` (off by default), test with provision on demand. Deleted devices: restore in Entra or change the AD object.
 - **SCP:** one per forest, keywords `azureADName` and `azureADId`; creating it needs Enterprise Admins. `Toolbox\Identity\HybridJoin\Set-HybridJoinSCP.ps1` shows the current keywords, refuses a foreign tenant without `-Force` and supports `-WhatIf`. The Learn script replaces existing keywords without asking.
 
-Sources: Learn – Hybrid scenarios – supported sync scenarios · What is Microsoft Entra Cloud Sync? · Configure device sync with Microsoft Entra Cloud Sync
+Sources: Learn – [Hybrid scenarios – supported sync scenarios](https://learn.microsoft.com/entra/identity/hybrid/common-scenarios#supported-sync-scenarios) · [What is Microsoft Entra Cloud Sync?](https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/what-is-cloud-sync) · [Configure device sync with Microsoft Entra Cloud Sync](https://learn.microsoft.com/entra/identity/hybrid/cloud-sync/device-sync)
 
 ## 5. Change governance
 
@@ -159,4 +159,4 @@ Sources: Learn – Hybrid scenarios – supported sync scenarios · What is Micr
 - Every change lands in the Intune audit log (Graph `auditEvents`). Diagnostic settings send it to Log Analytics (table `IntuneAuditLogs`) – it arrives within about 30 minutes, so alerts are not real time.
 - The [Intune alert builder](../../Toolbox/Builders/intune-alert-builder.html) builds the KQL and the ARM template: **Part A** alerts on audit events (one mail per event), **Part B** checks connectors and tokens once a day.
 
-Sources: Learn – Deployment plans and deployments in Microsoft Intune · Use access policies to require multi admin approval · Use Multi Admin Approval with the Microsoft Graph API · Send Intune log data to Azure Storage, Event Hubs, or Log Analytics · Demos: [Multi Admin Approval](../Demos/multi-admin-approval.html), [Alerts for Intune changes](../Demos/intune-alerts.html)
+Sources: Learn – [Deployment plans and deployments in Microsoft Intune](https://learn.microsoft.com/intune/device-management/deployments/overview) · [Use access policies to require multi admin approval](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval) · [Use Multi Admin Approval with the Microsoft Graph API](https://learn.microsoft.com/intune/fundamentals/role-based-access-control/multi-admin-approval-graph-api) · [Send Intune log data to Azure Storage, Event Hubs, or Log Analytics](https://learn.microsoft.com/intune/governance/integrate-azure-monitor) · Demos: [Multi Admin Approval](../Demos/multi-admin-approval.html), [Alerts for Intune changes](../Demos/intune-alerts.html)
