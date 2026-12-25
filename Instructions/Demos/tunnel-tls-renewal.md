@@ -6,7 +6,7 @@
 
 **Goal:** Follow a Let's Encrypt certificate from the DNS challenge in Azure DNS to the Tunnel Gateway – issued, installed and renewed without anyone logging on to the server.
 
-**Why:** The TLS certificate of the Tunnel Gateway is the part that most often expires. Intune warns in Tenant administration → Microsoft Tunnel Gateway → Health status when it has 30 days or less left, but nothing renews it for you. Public certificates are getting shorter lifetimes, so a manual renewal every few months does not scale.
+**Why:** The TLS certificate of the Tunnel Gateway is the part that most often expires. Intune warns in Tenant administration → Microsoft Tunnel Gateway → Health status when it has 30 days or less left, but nothing renews it for you. Public certificates are getting shorter lifetimes – at most 100 days from March 15, 2027 ([Learn](https://learn.microsoft.com/intune/device-security/microsoft-tunnel/tutorial-deployment-02-planning-certificates)) – so a manual renewal every few months does not scale.
 
 **Why a demo:** It needs an Azure VM with the Tunnel Gateway, a public Azure DNS zone and root on the server. In the course only the trainer has those.
 
